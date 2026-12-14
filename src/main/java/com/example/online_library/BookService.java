@@ -2,10 +2,7 @@ package com.example.online_library;
 
 import org.springframework.stereotype.Service;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
 @Service
 public class BookService {
@@ -41,7 +38,7 @@ public class BookService {
         Book book = bookMap.get(id);
 
         if (book == null) {
-            throw new RuntimeException(
+            throw new NoSuchElementException(
                     "No found books by id: %s".formatted(id)
             );
         }
@@ -51,7 +48,7 @@ public class BookService {
 
     public void deleteById(Long id) {
         if (bookMap.get(id) == null) {
-            throw new RuntimeException(
+            throw new NoSuchElementException(
                     "No found books by id: %s".formatted(id)
             );
         }
@@ -61,7 +58,7 @@ public class BookService {
 
     public Book updateBook(Long id, Book bookToUpdate) {
         if (bookMap.get(id) == null) {
-            throw new RuntimeException(
+            throw new NoSuchElementException(
                     "No found books by id: %s".formatted(id)
             );
         }

@@ -1,5 +1,6 @@
 package com.example.online_library;
 
+import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,7 +49,7 @@ public class BookController {
     }
 
     @PostMapping
-    public ResponseEntity<Book> createBook(@RequestBody Book book) {
+    public ResponseEntity<Book> createBook(@RequestBody @Valid Book book) {
         log.info("Post request for createBook, book = {}", book);
 
         return new ResponseEntity<>(bookService.create(book), HttpStatus.CREATED);
@@ -64,11 +65,49 @@ public class BookController {
     @PutMapping("/{id}")
     public ResponseEntity<Book> updateBook(
             @PathVariable("id") Long id,
-            @RequestBody Book bookToUpdate
+            @RequestBody @Valid Book bookToUpdate
     ) {
         log.info("Put request for updateBook, id = {}, book = {}", id, bookToUpdate);
 
         return new ResponseEntity<>(bookService.updateBook(id, bookToUpdate), HttpStatus.OK);
     }
+
+    /*  Относится только к этому контроллеру!
+        @ExceptionHandler
+        public String handleException(Exception ex) {
+            log.error("Got exception ", ex);
+            return "Ошибка на сервере";
+        }
+
+    @ExceptionHandler(value = MethodArgumentNotValidException.class)
+    public ResponseEntity<ServerErrorDto> handleValidationException(
+            MethodArgumentNotValidException ex
+    ) {
+        log.error("Got validation exception ", ex);
+        ServerErrorDto errorDto = new ServerErrorDto(
+                "Ошибка валидации запроса",
+                ex.getMessage(),
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(errorDto);
+    }
+
+    @ExceptionHandler(value = Exception.class)
+    public ResponseEntity<ServerErrorDto> handleGenericException(Exception ex) {
+        log.error("Server error ", ex);
+        ServerErrorDto errorDto = new ServerErrorDto(
+                "Ошибка сервера",
+                ex.getMessage(),
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(errorDto);
+    }
+    */
 }
 
